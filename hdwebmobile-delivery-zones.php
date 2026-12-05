@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Delivery Zones
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-delivery-zones/
  * Description: Add a delivery fee and a checkout note (such as pickup instructions) for the postcodes you choose, on classic and block checkout.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDLPZ_VERSION', '1.0.1');
+define('HDLPZ_VERSION', '1.0.2');
 define('HDLPZ_PLUGIN_FILE', __FILE__);
 define('HDLPZ_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDLPZ_PLUGIN_URL', plugin_dir_url(__FILE__));
