@@ -5,7 +5,7 @@ Tags: delivery zones, local delivery, local pickup, delivery fee, postcode
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -82,6 +82,9 @@ When a shopper's shipping postcode matches, the fee and note appear at checkout 
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed: no zone fee or note on carts that hold only virtual products.
+
 = 1.0.3 =
 * New: an optional "Look up on WordPress.org" button on the WooCommerce > HDWebmobile page. When an administrator turns it on, newly released HDWebmobile plugins can be installed from that page. It is off by default; see External services in this readme.
 
@@ -94,3 +97,8 @@ When a shopper's shipping postcode matches, the fee and note appear at checkout 
 
 = 1.0.0 =
 * Initial release: postcode-based delivery zone fees and checkout notes, resolved entirely server-side from the shopper's own shipping address, on classic and block checkout.
+
+== Upgrade Notice ==
+
+= 1.0.4 =
+Fixed: no zone fee or note on carts that hold only virtual products.

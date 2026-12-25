@@ -43,7 +43,8 @@ final class HDLPZ_Frontend
 
     private function resolve_current_zone()
     {
-        if (!WC()->customer) {
+        // No fee, note or order label when the cart has nothing to deliver.
+        if (!WC()->customer || !WC()->cart || !self::has_items_to_deliver(WC()->cart)) {
             return null;
         }
         $postcode = WC()->customer->get_shipping_postcode();
@@ -54,6 +55,17 @@ final class HDLPZ_Frontend
             return null;
         }
         return HDLPZ_Repository::find_zone_for_postcode($postcode);
+    }
+
+    /** False for a cart of only virtual products, which has nothing to deliver or pick up. */
+    private static function has_items_to_deliver($cart)
+    {
+        foreach ($cart->get_cart() as $cart_item) {
+            if (!empty($cart_item['data']) && $cart_item['data']->needs_shipping()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public function apply_zone_fee($cart)
